@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShieldX — Professional Security Toolkit</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="hexCanvas"></canvas>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-hero">
+    <div class="hero-top">
+      <div class="hero-wordmark">ShieldX Security</div>
+      <div class="hero-heading">Advanced<br/><em>Cybersecurity</em><br/>Toolkit</div>
+      <p class="hero-desc">Professional-grade tools for threat detection,<br/>credential management, and system analysis.<br/>Built for security researchers and professionals.</p>
+      <div class="hero-stats">
+        <div><span class="hero-stat-num" id="lStat1">0</span><span class="hero-stat-lbl">Threats blocked</span></div>
+        <div><span class="hero-stat-num" id="lStat2">0</span><span class="hero-stat-lbl">URLs analyzed</span></div>
+        <div><span class="hero-stat-num" id="lStat3">0</span><span class="hero-stat-lbl">Vaults secured</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-ticker">
+        <div class="ticker-track">
+          &thinsp;[ALERT] Phishing blocked: paypal-secure-verify.tk &ensp;&middot;&ensp;
+          [INFO] Signature DB updated: v2025.04.01 &ensp;&middot;&ensp;
+          [ALERT] Suspicious domain: bank-login-verify.xyz &ensp;&middot;&ensp;
+          [OK] Vault encryption operational &ensp;&middot;&ensp;
+          [WARN] Weak password pattern detected &ensp;&middot;&ensp;
+          [ALERT] Phishing blocked: hdfc-netbanking.click &ensp;&middot;&ensp;
+          [INFO] New threat intel feed connected &ensp;&middot;&ensp;
+          [ALERT] Suspicious domain: apple-id-verify.ru &ensp;&middot;&ensp;
+          [OK] Scanner module loaded &ensp;&middot;&ensp;
+          &thinsp;[ALERT] Phishing blocked: paypal-secure-verify.tk &ensp;&middot;&ensp;
+          [INFO] Signature DB updated: v2025.04.01 &ensp;&middot;&ensp;
+          [ALERT] Suspicious domain: bank-login-verify.xyz &ensp;&middot;&ensp;
+          [OK] Vault encryption operational &ensp;&middot;&ensp;
+          [WARN] Weak password pattern detected &ensp;&middot;&ensp;
+          [ALERT] Phishing blocked: hdfc-netbanking.click &ensp;&middot;&ensp;
+          [INFO] New threat intel feed connected &ensp;&middot;&ensp;
+          [ALERT] Suspicious domain: apple-id-verify.ru &ensp;&middot;&ensp;
+          [OK] Scanner module loaded &ensp;&middot;&ensp;
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-form-panel">
+    <div class="form-eyebrow"><span class="form-eyebrow-dot"></span>System Secure</div>
+    <h1 class="form-title">Sign in</h1>
+    <p class="form-subtitle">Enter your credentials to access the<br/>ShieldX security dashboard.</p>
+
+    <div class="field">
+      <label class="field-label" for="lUser">Username</label>
+      <div class="field-wrap">
+        <input class="field-input" type="text" id="lUser" placeholder="Enter your username" autocomplete="off" spellcheck="false"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="lPass">Password</label>
+      <div class="field-wrap">
+        <input class="field-input" type="password" id="lPass" placeholder="Enter your password" autocomplete="off"/>
+        <button class="field-icon" onclick="const i=document.getElementById('lPass');i.type=i.type==='password'?'text':'password'" aria-label="Toggle password">
+          <svg width="17" height="17" fill="none" viewBox="0 0 17 17" stroke="currentColor" stroke-width="1.4"><path d="M1 8.5s3-6 7.5-6 7.5 6 7.5 6-3 6-7.5 6-7.5-6-7.5-6z"/><circle cx="8.5" cy="8.5" r="2.3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-error" id="lError"></div>
+    <div class="login-progress" id="lProgress">
+      <div class="progress-label">Verifying credentials&hellip;</div>
+      <div class="progress-track"><div class="progress-bar" id="lBar"></div></div>
+    </div>
+    <div class="boot-log" id="lLog"></div>
+    <button class="login-cta" id="lBtn" onclick="doLogin()">Authenticate</button>
+    <div class="form-hint">
+      Demo accounts &mdash;
+      <span class="hint-pair">admin / shieldx</span> &nbsp;&middot;&nbsp;
+      <span class="hint-pair">hacker / 1337h4x0r</span><br/>
+      <span class="hint-pair">student / college2024</span> &nbsp;&middot;&nbsp;
+      <span class="hint-pair">user / password123</span>
+    </div>
+  </div>
+</div><!-- /loginPage -->
+
+
+<!-- APP PAGE -->
+<div id="appPage">
+
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-name">ShieldX</div>
+      <div class="sb-brand-sub">Security Toolkit v1.0</div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">A</div>
+      <div>
+        <div class="sb-user-name" id="sbUsername">Operator</div>
+        <div class="sb-user-status">Active Session</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Overview</div>
+      <button class="nav-btn active" data-nav="dashboard" onclick="nav('dashboard')">
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="5.5" height="5.5" rx="1"/><rect x="8.5" y="1" width="5.5" height="5.5" rx="1"/><rect x="1" y="8.5" width="5.5" height="5.5" rx="1"/><rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <div class="sb-section">Security Tools</div>
+      <button class="nav-btn" data-nav="phishing" onclick="nav('phishing')">
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7.5" cy="7.5" r="6"/><path d="M5 7.5l2 2 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Phishing Detector</span>
+      </button>
+      <button class="nav-btn" data-nav="password" onclick="nav('password')">
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6.5" width="10" height="7" rx="1.5"/><path d="M5 6.5V4.5a2.5 2.5 0 015 0v2" stroke-linecap="round"/></svg>
+        <span>Password Checker</span>
+      </button>
+      <button class="nav-btn" data-nav="storage" onclick="nav('storage')">
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="12" height="9" rx="1.5"/><path d="M1.5 7h12"/><circle cx="5" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Secure Storage</span>
+      </button>
+      <button class="nav-btn" data-nav="scanner" onclick="nav('scanner')">
+        <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 7.5h2M10.5 7.5h2M7.5 2.5v2M7.5 10.5v2" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="4"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <span>Virus Scanner</span>
+      </button>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-footer-text">ShieldX v1.0<br/>College Security Project<br/>All processing is local.</div>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-breadcrumb" id="tbBc"><span>shieldx</span> / overview</div>
+        <div class="topbar-title" id="tbTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <span id="tbUser" style="color:var(--ow-300);font-weight:600">OPERATOR</span>
+        <span style="color:var(--gr-400)">|</span>
+        <span id="clock">00:00:00</span>
+        <span style="color:var(--gr-400)">|</span>
+        <span class="topbar-secure">Encrypted</span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="welcome-bar">
+          <div class="welcome-shield">&diamond;</div>
+          <div>
+            <div class="welcome-title">System Online &mdash; All Modules Active</div>
+            <div class="welcome-sub">Welcome to ShieldX. Choose a security tool below to begin.<br/>All operations run locally &mdash; your data never leaves your device.</div>
+          </div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat"><span class="dash-stat-num" id="dStatScans">0</span><div class="dash-stat-lbl">URLs Scanned</div></div>
+          <div class="dash-stat"><span class="dash-stat-num" id="dStatPw">0</span><div class="dash-stat-lbl">Passwords Checked</div></div>
+          <div class="dash-stat"><span class="dash-stat-num" id="dStatVault">0</span><div class="dash-stat-lbl">Vault Items</div></div>
+        </div>
+        <div class="dash-tools">
+          <div class="dash-tool-card" onclick="nav('phishing')">
+            <div class="dash-tool-num">01</div>
+            <div class="dash-tool-title">Phishing Detector</div>
+            <div class="dash-tool-desc">Analyze any URL for phishing indicators &mdash; suspicious TLDs, brand impersonation, keyword patterns and risk scoring.</div>
+          </div>
+          <div class="dash-tool-card" onclick="nav('password')">
+            <div class="dash-tool-num">02</div>
+            <div class="dash-tool-title">Password Checker</div>
+            <div class="dash-tool-desc">Real-time entropy analysis, crack time estimation, character pool scoring and personalized tips.</div>
+          </div>
+          <div class="dash-tool-card" onclick="nav('storage')">
+            <div class="dash-tool-num">03</div>
+            <div class="dash-tool-title">Secure Storage</div>
+            <div class="dash-tool-desc">Encrypted credential vault with master password. Store passwords, notes and card info safely in-browser.</div>
+          </div>
+          <div class="dash-tool-card" onclick="nav('scanner')">
+            <div class="dash-tool-num">04</div>
+            <div class="dash-tool-title">Virus Scanner</div>
+            <div class="dash-tool-desc">Full-system scan simulation with signature matching, heuristic analysis, threat classification and quarantine.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHISHING -->
+      <div class="panel" id="panel-phishing">
+        <div class="section-eyebrow">Security Tool 01</div>
+        <h2 class="section-title">Phishing Detector</h2>
+        <p class="section-sub">Analyze any URL or link to detect phishing, malicious domains, brand impersonation and security threats in real time.</p>
+        <div class="card">
+          <div class="card-label">Enter URL to Analyze</div>
+          <input type="text" id="phishInput" placeholder="https://example.com/login"/>
+        
+          <div class="quick-pills">
+            <span style="font-family:var(--ff-mono);font-size:9px;color:var(--gr-300);align-self:center;letter-spacing:0.1em">TRY:</span>
+            <button class="qpill" onclick="setURL('https://paypal-account-verify.tk/login')">paypal-verify.tk</button>
+            <button class="qpill" onclick="setURL('https://google.com')">google.com</button>
+            <button class="qpill" onclick="setURL('http://secure-netflix-update.xyz/billing')">netflix-update.xyz</button>
+            <button class="qpill" onclick="setURL('https://github.com')">github.com</button>
+            <button class="qpill" onclick="setURL('https://hdfc-secure-netbanking.click/verify')">hdfc-netbanking.click</button>
+            <button class="qpill" onclick="setURL('https://amazon-login-secure.biz/account')">amazon-secure.biz</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="runPhish()">
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4.5"/><path d="M9.5 9.5 12 12" stroke-linecap="round"/></svg>
+              Analyze URL
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('phishInput').value='';document.getElementById('phishResult').classList.remove('visible')">Clear</button>
+          </div>
+          <div class="loading-row" id="phishLoader"><div class="spinner"></div>Running threat analysis&hellip;</div>
+          <div class="result-card" id="phishResult">
+            <div class="result-head" id="phishHead"></div>
+            <div class="result-body">
+              <div class="signals" id="phishSignals"></div>
+              <div class="risk-bar-section">
+                <div class="risk-row"><span>Risk Score</span><span id="phishRiskPct">0%</span></div>
+                <div class="risk-track"><div class="risk-fill" id="phishRiskFill" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">Recent Scan History</div>
+          <div id="phishHistory"><div class="empty">No scans yet &mdash; enter a URL above to begin</div></div>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="panel" id="panel-password">
+        <div class="section-eyebrow">Security Tool 02</div>
+        <h2 class="section-title">Password Checker</h2>
+        <p class="section-sub">Test your password strength with entropy analysis, estimated crack time, and expert recommendations to help you stay secure.</p>
+        <div class="card">
+          <div class="card-label">Enter Password</div>
+          <div class="pw-wrap">
+            <input type="password" id="pwInput" placeholder="Type a password to analyze&hellip;" oninput="onPwInput()" spellcheck="false" autocomplete="off"/>
+            <button class="pw-eye-btn" onclick="togglePwVis()" aria-label="Toggle visibility">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8s3-5.5 7-5.5S15 8 15 8s-3 5.5-7 5.5S1 8 1 8z"/><circle cx="8" cy="8" r="2.3"/></svg>
+            </button>
+          </div>
+          <div class="strength-bar-wrap">
+            <div class="strength-track"><div class="strength-fill" id="pwStrengthFill" style="width:0%"></div></div>
+            <div class="strength-meta">
+              <div class="strength-label" id="pwStrengthLabel" style="color:var(--gr-300)">Enter a password</div>
+              <div class="badge" id="pwStrengthBadge" style="display:none"></div>
+            </div>
+          </div>
+          <div class="entropy-grid">
+            <div class="entropy-card"><span class="entropy-val" id="pwEntropy">0</span><div class="entropy-lbl">Entropy (bits)</div></div>
+            <div class="entropy-card"><span class="entropy-val" id="pwLen">0</span><div class="entropy-lbl">Length</div></div>
+            <div class="entropy-card"><span class="entropy-val" id="pwPool">0</span><div class="entropy-lbl">Char Pool</div></div>
+            <div class="entropy-card"><span class="entropy-val" id="pwCrack" style="font-size:20px">&mdash;</span><div class="entropy-lbl">Est. Crack Time</div></div>
+          </div>
+          <div class="criteria-list">
+            <div class="criterion" id="cr-len"><div class="criterion-check"></div>At least 8 characters</div>
+            <div class="criterion" id="cr-up"><div class="criterion-check"></div>Uppercase letters (A&ndash;Z)</div>
+            <div class="criterion" id="cr-lo"><div class="criterion-check"></div>Lowercase letters (a&ndash;z)</div>
+            <div class="criterion" id="cr-num"><div class="criterion-check"></div>Numbers (0&ndash;9)</div>
+            <div class="criterion" id="cr-sym"><div class="criterion-check"></div>Special characters (!@#$&hellip;)</div>
+            <div class="criterion" id="cr-long"><div class="criterion-check"></div>12+ characters (recommended)</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">Recommendations</div>
+          <div id="pwTips"></div>
+        </div>
+      </div>
+
+      <!-- STORAGE -->
+      <div class="panel" id="panel-storage">
+        <div class="section-eyebrow">Security Tool 03</div>
+        <h2 class="section-title">Secure Storage</h2>
+        <p class="section-sub">Encrypted credential vault &mdash; store passwords, notes, and card info protected by a master password. Data never leaves your browser.</p>
+        <div id="vaultLock">
+          <div class="card">
+            <div class="vault-lock-screen">
+              <div class="vault-icon-wrap">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="13" width="20" height="13" rx="2.5"/><path d="M9 13V10a5 5 0 0110 0v3" stroke-linecap="round"/><circle cx="14" cy="20" r="2" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div class="vault-lock-title">Vault Locked</div>
+              <div class="vault-lock-sub">Enter your master password to access stored items.<br/>First time? Set a new master password to create your vault.</div>
+              <div class="vault-input-wrap">
+                <input type="password" id="vaultPwInput" placeholder="Enter master password&hellip;" style="text-align:center;margin-bottom:14px;letter-spacing:0.06em"/>
+                <div style="display:flex;gap:10px;justify-content:center">
+                  <button class="btn btn-primary" onclick="unlockVault()">Unlock Vault</button>
+                  <button class="btn btn-secondary" onclick="setMaster()">Set New Master</button>
+                </div>
+                <div id="vaultMsg" style="font-family:var(--ff-mono);font-size:11px;margin-top:14px;min-height:18px;letter-spacing:0.02em"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="vaultOpen" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="badge badge-safe">Vault Unlocked</span>
+              <span id="vaultItemCount" style="font-family:var(--ff-mono);font-size:10px;color:var(--gr-200)">0 items</span>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-primary" onclick="openModal()">+ Add Item</button>
+              <button class="btn btn-secondary" onclick="lockVault()">Lock Vault</button>
+              <button class="btn btn-secondary" onclick="toggleChainViewer()" style="font-family:var(--ff-mono)">View Blockchain</button>
+            </div>
+            <div id="dbStats" class="card" style="display:none;margin-bottom:var(--sp-4)">
+              <div class="card-label">Blockchain & DB Stats</div>
+              <div id="chainSummary"></div>
+            </div>
+            <div id="chainViewer" class="card" style="display:none">
+              <div class="card-label">Blockchain Explorer (Last 10 Blocks)</div>
+              <div id="chainList" style="max-height:300px;overflow:auto"></div>
+            </div>
+          </div>
+          <div id="vaultGrid"><div class="empty">No items stored yet &mdash; click Add Item to begin</div></div>
+        </div>
+      </div>
+
+      <!-- SCANNER -->
+      <div class="panel" id="panel-scanner">
+        <div class="section-eyebrow">Security Tool 04</div>
+        <h2 class="section-title">Virus Scanner</h2>
+        <p class="section-sub">Comprehensive device scan simulation to detect malware, spyware, trojans and other threats with quarantine capability.</p>
+        <div class="scanner-hero" onclick="startScan()" id="scannerHero">
+          <div class="scanner-reticle" id="scanReticle">
+            <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 5v12M5 11h12" stroke-linecap="round"/><circle cx="11" cy="11" r="3"/></svg>
+          </div>
+          <div class="scanner-hero-title" id="scanHeroTitle">Click to Start Full System Scan</div>
+          <div class="scanner-hero-sub" id="scanHeroSub">Simulates scanning your device for malware, spyware and vulnerabilities</div>
+        </div>
+        <div class="scan-progress" id="scanProgress">
+          <div class="scan-progress-bar"><div class="scan-progress-fill" id="scanFill" style="width:0%"></div></div>
+          <div class="scan-log" id="scanLogText">Initializing&hellip;</div>
+        </div>
+        <div class="scan-results" id="scanResults">
+          <div class="scan-stats" id="scanSummary"></div>
+          <div class="card-label" style="margin-bottom:12px">Detected Threats</div>
+          <div id="threatList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /appPage -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="vaultModal">
+  <div class="modal">
+    <div class="modal-title">Add Vault Item</div>
+    <div class="type-picker">
+      <button class="type-btn active" onclick="setMType('password',this)">Password</button>
+      <button class="type-btn" onclick="setMType('note',this)">Secure Note</button>
+      <button class="type-btn" onclick="setMType('card',this)">Card Info</button>
+    </div>
+    <div class="modal-label">Title / Label</div>
+    <input type="text" id="mTitle" placeholder="Gmail, Netflix, Bank&hellip;"/>
+    <div id="mFieldUser"><div class="modal-label">Username / Email</div><input type="text" id="mUser" placeholder="user@example.com"/></div>
+    <div id="mFieldVal"><div class="modal-label">Password / Value</div><input type="password" id="mVal" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"/></div>
+    <div id="mFieldNote" style="display:none"><div class="modal-label">Note Content</div><textarea id="mNote" placeholder="Write your secure note here&hellip;"></textarea></div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-primary" onclick="saveVI()">Save Item</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
